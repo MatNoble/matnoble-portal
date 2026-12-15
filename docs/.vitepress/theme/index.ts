@@ -1,5 +1,5 @@
-import { h, onMounted, watch, nextTick, defineAsyncComponent } from "vue";
-import { useRoute } from "vitepress";
+import { h, defineComponent, onMounted, onUnmounted, watch, nextTick, defineAsyncComponent } from "vue";
+import { useData, useRoute } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import Logo from "./components/Logo.vue";
 import Comment from "./components/Comment.vue";
@@ -8,26 +8,38 @@ import RelatedPosts from "./components/RelatedPosts.vue";
 import ReadingProgressBar from "./components/ReadingProgressBar.vue";
 import BrownianBackground from "./components/BrownianBackground.vue";
 import "./custom.css";
-import mediumZoom from "medium-zoom";
+import mediumZoom, { type Zoom } from "medium-zoom";
 
 import type { EnhanceAppContext } from "vitepress";
 const ManimVideo = defineAsyncComponent(() => import("./components/ManimVideo.vue"));
 const PageViews = defineAsyncComponent(() => import("./components/PageViews.vue"));
 
+const ThemeLayout = defineComponent({
+  setup() {
+    const { frontmatter } = useData();
+    return () =>
+      h(DefaultTheme.Layout, null, {
+        // 使用 nav-bar-title-before 插槽插入自定义 Logo
+        "nav-bar-title-before": () => h(Logo),
+        // 在正文之后依次插入浏览量、推荐、分享和评论（支持页面级 frontmatter 关闭）。
+        "doc-after": () => [
+          frontmatter.value.pageViews !== false ? h(PageViews) : null,
+          frontmatter.value.relatedPosts !== false ? h(RelatedPosts) : null,
+          frontmatter.value.share !== false ? h(Share) : null,
+          frontmatter.value.comment !== false ? h(Comment) : null,
+        ],
+        "layout-top": () => h(ReadingProgressBar),
+        "layout-bottom": () => [h(BrownianBackground)],
+      });
+  },
+});
+
 export default {
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // 使用 nav-bar-title-before 插槽插入自定义 Logo
-      "nav-bar-title-before": () => h(Logo),
-      // 在正文之后依次插入浏览量、推荐、分享和评论。
-      "doc-after": () => [h(PageViews), h(RelatedPosts), h(Share), h(Comment)],
-      "layout-top": () => h(ReadingProgressBar),
-      "layout-bottom": () => [h(BrownianBackground)],
-    });
-  },
+  Layout: ThemeLayout,
   setup() {
     const route = useRoute();
+    let zoomInstance: Zoom | null = null;
     const isLocalHost = () =>
       ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 
@@ -48,8 +60,12 @@ export default {
     };
 
     const initZoom = () => {
-      // mediumZoom('[data-zoomable]')
-      mediumZoom(".main img", { background: "var(--vp-c-bg)" });
+      zoomInstance?.detach();
+      // 跳过二维码与装饰图标，避免移动端长按保存或右击原图被灯箱拦截
+      zoomInstance = mediumZoom(
+        ".main img:not(.qr-img):not([data-no-zoom]):not(.wechat-qr):not(.wechat-official-icon)",
+        { background: "var(--vp-c-bg)" }
+      );
     };
 
     const initAds = () => {
@@ -109,6 +125,11 @@ export default {
       () => route.path,
       () => nextTick(() => initZoom())
     );
+
+    onUnmounted(() => {
+      zoomInstance?.detach();
+      zoomInstance = null;
+    });
   },
   enhanceApp(ctx: EnhanceAppContext) {
     const { app } = ctx;

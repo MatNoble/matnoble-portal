@@ -17,17 +17,41 @@ const copiedId = ref<string | null>(null);
 let copyTimer: number | undefined;
 
 async function copyHandle(item: SocialPlatformItem) {
-  if (!item.copyValue || typeof navigator === "undefined") return;
-  try {
-    await navigator.clipboard.writeText(item.copyValue);
-    copiedId.value = item.id;
-    window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => {
-      copiedId.value = null;
-    }, 2000);
-  } catch {
-    // Clipboard API may be unavailable in restricted contexts
+  if (!item.copyValue || typeof window === "undefined") return;
+  let copied = false;
+
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(item.copyValue);
+      copied = true;
+    } catch {
+      copied = false;
+    }
   }
+
+  if (!copied && typeof document !== "undefined") {
+    const textarea = document.createElement("textarea");
+    textarea.value = item.copyValue;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  if (!copied) return;
+  copiedId.value = item.id;
+  window.clearTimeout(copyTimer);
+  copyTimer = window.setTimeout(() => {
+    copiedId.value = null;
+  }, 2000);
 }
 
 onUnmounted(() => {
@@ -52,8 +76,9 @@ onUnmounted(() => {
             :alt="item.qrAlt || `${item.name}（${item.account}）二维码`"
             :width="item.qrWidth"
             :height="item.qrHeight"
-            loading="lazy"
+            loading="eager"
             decoding="async"
+            data-no-zoom="true"
             class="qr-img"
           />
         </div>
@@ -110,7 +135,7 @@ onUnmounted(() => {
     </div>
 
     <div class="profile-links-block">
-      <h3 id="公开主页" class="profile-subheading">公开主页与长内容阵地</h3>
+      <h3 id="视频传播平台" class="profile-subheading">长视频与合集阵地</h3>
       <ul class="profile-list">
         <li v-for="item in linkPlatforms" :key="item.id" class="profile-item">
           <a
@@ -134,32 +159,28 @@ onUnmounted(() => {
                   />
                   <path d="M10.2 9.2 15.6 12l-5.4 2.8V9.2Z" fill="currentColor" />
                 </svg>
-                <!-- Zhihu -->
-                <svg v-else-if="item.id === 'zhihu'" viewBox="0 0 24 24" fill="none">
+                <!-- Bilibili -->
+                <svg v-else-if="item.id === 'bilibili'" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="m8.2 3.8 2.6 2.7M15.8 3.8l-2.6 2.7"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
                   <rect
-                    x="3.5"
-                    y="4"
-                    width="17"
-                    height="16"
-                    rx="3.5"
+                    x="3.2"
+                    y="6.8"
+                    width="17.6"
+                    height="13"
+                    rx="3.2"
                     stroke="currentColor"
                     stroke-width="1.7"
                   />
                   <path
-                    d="M7.5 9h4.5M9.7 9v6.2M7.5 12.2h4.2M14 9.2h3v5.6h-3z"
+                    d="M8.8 11.4v3M15.2 11.4v3"
                     stroke="currentColor"
-                    stroke-width="1.6"
+                    stroke-width="1.8"
                     stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <!-- GitHub -->
-                <svg v-else-if="item.id === 'github'" viewBox="0 0 24 24" fill="none">
-                  <path
-                    fill="currentColor"
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.65-.2.65-.46v-1.6c-2.66.58-3.22-1.13-3.22-1.13-.44-1.1-1.06-1.4-1.06-1.4-.87-.59.07-.58.07-.58.96.07 1.47.98 1.47.98.85 1.46 2.24 1.04 2.79.8.09-.62.33-1.04.6-1.28-2.12-.24-4.35-1.06-4.35-4.72 0-1.04.37-1.9.98-2.57-.1-.24-.42-1.22.1-2.54 0 0 .8-.26 2.61.98a9.07 9.07 0 0 1 4.76 0c1.82-1.24 2.61-.98 2.61-.98.52 1.32.2 2.3.1 2.54.61.67.98 1.53.98 2.57 0 3.67-2.23 4.48-4.36 4.71.34.3.65.88.65 1.77v2.63c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5Z"
                   />
                 </svg>
               </span>
@@ -184,15 +205,17 @@ onUnmounted(() => {
   margin: 1.5rem 0 2.5rem;
 }
 
-:global(.dark) .social-editorial {
+:global(.dark .social-editorial) {
   --mn-ed-green: #4ade80;
   --mn-ed-gold: #eab308;
 }
 
+/* Proportional columns matching the natural aspect ratios (1125/1680, 796/960, 987/1347)
+   so all three QR images share the exact same rendered height & caption baseline without cropping. */
 .qr-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 1.5rem;
+  grid-template-columns: minmax(0, 0.6696fr) minmax(0, 0.8292fr) minmax(0, 0.7327fr);
+  column-gap: 1.25rem;
   row-gap: 2rem;
   align-items: start;
 }
@@ -202,13 +225,12 @@ onUnmounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   min-width: 0;
 }
 
 .social-editorial .qr-media {
   width: 100%;
-  max-width: 280px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
   overflow: hidden;
@@ -230,20 +252,20 @@ onUnmounted(() => {
   box-shadow: none;
   object-fit: contain;
   filter: none !important;
+  -webkit-touch-callout: default;
 }
 
 .qr-caption {
   margin-top: 0.8rem;
   width: 100%;
-  max-width: 300px;
 }
 
 .qr-identity {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
-  font-size: 0.96rem;
+  gap: 0.3rem;
+  font-size: 0.94rem;
   line-height: 1.4;
 }
 
@@ -264,8 +286,9 @@ onUnmounted(() => {
 .qr-handle {
   margin: 0.3rem 0 0 !important;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-size: 0.84rem;
   line-height: 1.5 !important;
   color: var(--vp-c-text-2);
@@ -324,8 +347,8 @@ onUnmounted(() => {
 }
 
 .profile-links-block {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -425,21 +448,19 @@ onUnmounted(() => {
   transform: translate(1px, -1px);
 }
 
-@media (max-width: 820px) {
-  .qr-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 640px) {
   .qr-gallery {
     grid-template-columns: 1fr;
     row-gap: 2rem;
   }
 
+  .qr-figure {
+    align-items: flex-start;
+  }
+
   .social-editorial .qr-media,
   .qr-caption {
-    max-width: 320px;
+    max-width: 300px;
   }
 
   .profile-link {

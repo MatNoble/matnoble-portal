@@ -9,7 +9,8 @@ interface SocialLink {
 }
 
 const socialLinks: SocialLink[] = [
-  { icon: 'youtube', link: 'https://www.youtube.com/@RossMatNoble', label: 'YouTube' },
+  { icon: 'youtube', link: 'https://www.youtube.com/@MatNobleMath', label: 'YouTube' },
+  { icon: 'bilibili', link: 'https://space.bilibili.com/102521524', label: 'Bilibili' },
   { icon: 'github', link: 'https://github.com/matnoble', label: 'GitHub' },
   { icon: 'xiaohongshu', link: 'https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa', label: 'Xiaohongshu', hasModal: true },
   { icon: 'telegram', link: 'https://t.me/HUSTMatNoble', label: 'Telegram' },

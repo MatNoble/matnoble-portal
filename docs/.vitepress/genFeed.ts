@@ -9,7 +9,7 @@ const excludedPrefixes = ['/agents/', '/audits/', '/public/', '/superpowers/']
 export async function genFeed(config: SiteConfig) {
   const feed = new Feed({
     title: 'MatNoble',
-    description: '大学数学教师 MatNoble 的个人门户。专注于微积分三大计算（微分万能公式、DI表格法）与线性代数教学，分享数学学习方法与辅助工具。',
+    description: 'MatNoble 个人门户 —— 让数学被看见。融合数学教育、原创数学科普动画与独立开发工具。',
     id: baseUrl,
     link: baseUrl,
     language: 'zh-CN',

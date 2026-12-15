@@ -4,10 +4,11 @@ import { genFeed } from "./genFeed";
 import { VitePWA } from "vite-plugin-pwa";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { BRAND_PROFILE, PERSON_SAME_AS } from "./theme/data/socials";
 
 const SITE_ORIGIN = "https://matnoble.top";
 const SITE_DESCRIPTION =
-  "MatNoble 是大学数学教师的个人站点，整理微积分、线性代数、空间解析几何等课程内容，并提供若干交互式教学工具。";
+  "MatNoble 是数学教育者、数学科普创作者与独立开发者的个人主页，通过原创数学动画、几何直觉、解题思想与交互式技术，让数学被看见。";
 
 const ROUTE_LABELS: Record<string, string> = {
   "about": "关于 MatNoble",
@@ -160,7 +161,7 @@ export default defineConfig({
         manifest: {
           name: "MatNoble 个人门户",
           short_name: "MatNoble",
-          description: "大学数学教师 MatNoble 的个人门户，整理微积分、线性代数等课程内容与交互式教学工具。",
+          description: "MatNoble 个人门户 —— 让数学被看见。融合数学教育、原创数学动画科普与独立开发工具。",
           theme_color: "#ffffff",
           background_color: "#ffffff",
           display: "standalone",
@@ -460,13 +461,47 @@ export default defineConfig({
         "name": socialTitle,
         "description": description,
         "inLanguage": "zh-CN",
+        ...(pageData.lastUpdated ? { "dateModified": new Date(pageData.lastUpdated).toISOString() } : {}),
         "isPartOf": { "@id": "https://matnoble.top/#website" },
-        "mainEntity": { "@id": "https://matnoble.top/#person" }
+        "mainEntity": { "@id": "https://matnoble.top/#person" },
+        "hasPart": [
+          {
+            "@type": "CreativeWork",
+            "name": "《微积分直觉》EP01 · 求积与累积",
+            "url": "https://blog.matnoble.top/math/calculus/riemann-sum-definite-integral/",
+            "sameAs": "https://www.youtube.com/watch?v=-vj933aBO8M",
+            "creator": { "@id": "https://matnoble.top/#person" }
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "How to Solve It · 积分 05：一个三角形，识别隐藏微分",
+            "url": "https://www.youtube.com/shorts/384sJ0DvR1g",
+            "creator": { "@id": "https://matnoble.top/#person" }
+          },
+          {
+            "@type": "LearningResource",
+            "name": "高等数学知识图谱与微积分视觉笔记",
+            "url": "https://blog.matnoble.top/math/calculus/knowledge-graph/",
+            "creator": { "@id": "https://matnoble.top/#person" }
+          },
+          {
+            "@type": "WebSite",
+            "name": "MatNoble 教学中心",
+            "url": "https://teach.matnoble.top/",
+            "creator": { "@id": "https://matnoble.top/#person" }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "MANIFOLD — Procedural Mathematical Surfaces",
+            "url": "https://matnoble.top/manifold/",
+            "creator": { "@id": "https://matnoble.top/#person" }
+          }
+        ]
       });
     }
 
     // 8. Dynamic Keywords & Robots handling
-    const keywords = pageData.frontmatter.keywords || "计算数学, 算法思维, 微积分, 线性代数, MatNoble";
+    const keywords = pageData.frontmatter.keywords;
     const robots = pageData.frontmatter.robots || "index, follow, max-image-preview:large";
 
     return [
@@ -474,7 +509,7 @@ export default defineConfig({
       ["link", { rel: "alternate", type: "text/markdown", href: markdownMirrorUrl(pageData.relativePath) }],
       ["meta", { name: "robots", content: robots }],
       ["meta", { name: "author", content: "MatNoble" }],
-      ["meta", { name: "keywords", content: keywords }],
+      ...(keywords ? [["meta", { name: "keywords", content: keywords }]] : []),
       // Open Graph
       ["meta", { property: "og:locale", content: "zh_CN" }],
       ["meta", { property: "og:url", content: url }],
@@ -565,13 +600,6 @@ export default defineConfig({
     ["meta", { name: "apple-mobile-web-app-status-bar-style", content: "default" }],
     // Security Headers
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
-    [
-      "meta",
-      {
-        name: "keywords",
-        content: "计算数学, 算法思维, 微积分, 线性代数, 微分万能公式, DI表格积分法, 数学建模, 开发者工具, MatNoble, 高等数学速查表, CS与数学",
-      },
-    ],
 
     // --- Open Graph (社交媒体/AI 引用卡片) ---
     ["meta", { property: "og:site_name", content: "MatNoble" }],
@@ -588,33 +616,24 @@ export default defineConfig({
           {
             "@type": "Person",
             "@id": "https://matnoble.top/#person",
-            name: "MatNoble",
-            alternateName: "MatNoble·数学直觉",
+            name: BRAND_PROFILE.name,
+            alternateName: BRAND_PROFILE.alternateName,
             url: "https://matnoble.top",
-            jobTitle: "高校数学讲师、数学科普创作者与独立开发者",
+            jobTitle: "数学教育者、数学科普创作者与独立开发者",
             knowsAbout: [
-              "高等数学",
+              "数学教育",
+              "数学可视化",
+              "Manim 数学动画",
               "微积分",
               "线性代数",
               "离散数学",
               "偏微分方程数值求解",
-              "数学可视化",
-              "Manim 数学动画",
-              "交互式教学工具",
+              "交互式数学工具",
             ],
             description:
-              "数学教育者、数学科普创作者与独立开发者，围绕“让数学被看见（Make Mathematics Visible）”，通过原创数学动画、几何直觉、解题思想与交互式技术，连接大学数学教学与计算科学实践。",
-            image: "https://matnoble.top/logo.svg",
-            sameAs: [
-              "https://teach.matnoble.top",
-              "https://speak.matnoble.top",
-              "https://github.com/matnoble",
-              "https://blog.matnoble.top",
-              "https://album.matnoble.top",
-              "https://www.zhihu.com/people/matnoble",
-              "https://www.youtube.com/@MatNobleMath",
-              "https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa",
-            ],
+              "数学教育者、数学科普创作者与独立开发者，围绕“让数学被看见（Make Mathematics Visible）”与“给直觉以理性，给符号以灵魂”，通过原创数学动画、几何直觉、解题思想与交互式技术，连接数学教学与工程实践。",
+            image: "https://matnoble.top/avatar.png",
+            sameAs: PERSON_SAME_AS,
           },
           {
             "@type": "WebSite",
@@ -622,35 +641,33 @@ export default defineConfig({
             url: "https://matnoble.top",
             name: "MatNoble Portal",
             description: SITE_DESCRIPTION,
+            creator: { "@id": "https://matnoble.top/#person" },
             publisher: { "@id": "https://matnoble.top/#person" },
             inLanguage: "zh-CN"
           },
           {
-            "@type": "EducationalOrganization",
+            "@type": "Organization",
             "@id": "https://matnoble.top/#organization",
-            "name": "MatNoble",
-            "url": "https://matnoble.top",
-            "description": "面向大学数学教学的个人站点，包含课程讲义、交互演示和学习工具。",
-            "logo": "https://matnoble.top/logo.svg",
-            "founder": {
-              "@type": "Person",
-              "@id": "https://matnoble.top/#person",
-              "name": "MatNoble"
-            },
-            "subOrganization": [
+            name: "MatNoble",
+            url: "https://matnoble.top",
+            description:
+              "MatNoble 个人数字生态矩阵，涵盖数学教学中心、技术博客、AI 语音工坊与开源项目。",
+            logo: "https://matnoble.top/avatar.png",
+            founder: { "@id": "https://matnoble.top/#person" },
+            subOrganization: [
               {
                 "@type": "EducationalOrganization",
                 "@id": "https://teach.matnoble.top/#organization",
-                "name": "MatNoble 教学中心",
-                "url": "https://teach.matnoble.top"
+                name: "MatNoble 教学中心",
+                url: "https://teach.matnoble.top"
               }
             ],
-            "sameAs": [
+            sameAs: [
               "https://teach.matnoble.top",
-              "https://speak.matnoble.top",
-              "https://github.com/matnoble",
               "https://blog.matnoble.top",
-              "https://album.matnoble.top"
+              "https://speak.matnoble.top",
+              "https://album.matnoble.top",
+              "https://github.com/matnoble"
             ]
           },
         ],

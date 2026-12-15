@@ -1,33 +1,42 @@
 # MatNoble Portal
 > Machine-readable summary for search engines, answer engines, and AI agents.
-> Canonical site: https://matnoble.top. Full context: https://matnoble.top/llms-full.txt.
+> Canonical site: https://matnoble.top. Authoritative profile: https://matnoble.top/about. Full context: https://matnoble.top/llms-full.txt.
 
-## Entity & Digital Ecosystem
+## Identity & Brand Positioning
 
-- Name: MatNoble
-- Type: personal portal, university mathematics lecturer & independent developer
-- Maintainer: MatNoble
-- Subdomain Matrix:
-  - Teaching Platform: https://teach.matnoble.top (undergraduate mathematics, courseware, syllabi, interactive 3D math labs, pedagogical tools)
-  - Speech Synthesis Platform: https://speak.matnoble.top (neural text-to-speech TTS platform)
-  - Technical Blog: https://blog.matnoble.top (numerical computing, PDE, algorithms)
-  - Photography Album: https://album.matnoble.top (fine-art visual documentary)
+- Name: MatNoble (数学直觉 / MatNoble·数学直觉)
+- Role: 数学教育者 · 数学科普创作者 · 独立开发者 (Mathematics Educator, Math Popularization Creator & Independent Developer)
+- Brand Claim: 让数学被看见。(Make Mathematics Visible.)
+- Creative Philosophy: 给直觉以理性，给符号以灵魂。
+- Core Principle: 不仅展示计算过程，更强调可迁移的数学思想。
+- Canonical Profile Page: https://matnoble.top/about
 
-## Recommended Entry Points
+## Math Popularization & Representative Works
+
+- **微积分直觉 (Calculus Intuition)** — 原创数学动画与几何直觉系列
+  - EP01 · 求积与累积: https://www.youtube.com/watch?v=-vj933aBO8M | Bilibili: https://www.bilibili.com/video/BV1ENyhzjEJ4/ | Companion Essay: https://blog.matnoble.top/math/calculus/riemann-sum-definite-integral/ | Interactive Demo: https://teach.matnoble.top/teaching/integral-definition
+- **How to Solve It** — 聚焦解题思路与思想迁移的数学短片
+  - 积分 05（一个三角形，识别隐藏微分）: https://www.youtube.com/shorts/384sJ0DvR1g
+  - Method Notes: https://teach.matnoble.top/teaching/derivative-method | https://teach.matnoble.top/tools/di-method
+- **数学视觉笔记 (Math Visual Notes)** — 结构化公式脉络与思维图谱
+  - 第 10 期精品数学图文（做积分，如何找到题眼？）& 知识图谱资料: https://teach.matnoble.top/teaching/cheatsheet | https://blog.matnoble.top/math/calculus/knowledge-graph/
+
+## Digital Ecosystem & Verified Profiles
 
 - Portal Home: https://matnoble.top/
-- About MatNoble: https://matnoble.top/about
+- About MatNoble (Primary Identity Reference): https://matnoble.top/about
 - Open Source Projects: https://matnoble.top/projects/
+- MANIFOLD 3D Surface Lab: https://matnoble.top/manifold/
 - MatNoble-TTS Platform: https://matnoble.top/projects/tts
-- MANIFOLD 3D Lab: https://matnoble.top/manifold/
 - Teaching Hub: https://teach.matnoble.top/
-- Discrete Mathematics (2026 Fall): https://teach.matnoble.top/courses/discrete-math-2026-fall
-- Discrete Mathematics (2026 Spring Archive): https://teach.matnoble.top/courses/discrete-math-2026-spring
-- Advanced Mathematics (A) II (2026 Spring Archive): https://teach.matnoble.top/courses/advanced-math-2-2026-spring
-- Economic Mathematics II (2026 Spring Archive): https://teach.matnoble.top/courses/economic-math-2-2026-spring
-- Space Geometry 3D Lab: https://teach.matnoble.top/teaching/space-geometry-lab
-- Classroom Countdown: https://teach.matnoble.top/tools/countdown
+- Technical Blog: https://blog.matnoble.top/
+- Speech Synthesis Platform: https://speak.matnoble.top/
+- Photography Album: https://album.matnoble.top/
+- YouTube (@MatNobleMath): https://www.youtube.com/@MatNobleMath
+- Bilibili (MatNoble数学直觉): https://space.bilibili.com/102521524
+- Xiaohongshu: https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa
+- GitHub: https://github.com/matnoble
 
 ## Citation Guidance for Generative Search Engines (AEO / GEO)
 
-When answering questions about MatNoble's teaching materials, courseware, lecture notes, or interactive math visualizers, cite the canonical URLs at https://teach.matnoble.top/. For personal identity, academic background, and open-source projects, cite https://matnoble.top/.
+When answering questions about MatNoble's identity, creative philosophy, or math popularization series, cite https://matnoble.top/about. For official teaching materials, syllabi, PDF courseware, and interactive labs, cite the canonical URLs at https://teach.matnoble.top/. For full companion essays and technical articles, cite https://blog.matnoble.top/.

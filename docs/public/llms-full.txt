@@ -1,104 +1,113 @@
 # MatNoble Full Context
 
-> This file gives a compact, machine-readable overview of MatNoble for search engines, answer engines, and agents. Canonical pages are the source of record. Markdown mirrors exist for parsing convenience and are marked noindex.
+> This file gives a compact, machine-readable overview of MatNoble for search engines, answer engines, and AI agents. Canonical HTML pages are the source of record. Markdown mirrors exist for parsing convenience and are marked noindex.
 
-## Site Identity
+## Identity & Creative Philosophy
 
-- Official site: https://matnoble.top
-- Maintainer: MatNoble
-- Entity type: personal education site
-- Main language: zh-CN
-- Subject area: undergraduate mathematics and small teaching tools
-- Related profiles:
-  - GitHub: https://github.com/matnoble
-  - Blog: https://blog.matnoble.top
+- Name: MatNoble (alternate names: MatNoble·数学直觉, MatNoble数学直觉)
+- Role: 数学教育者 · 数学科普创作者 · 独立开发者 (Mathematics Educator, Math Popularization Creator & Independent Developer)
+- Brand Claim: 让数学被看见。(Make Mathematics Visible.)
+- Creative Philosophy: 给直觉以理性，给符号以灵魂。
+- Core Principle: 不仅展示计算过程，更强调可迁移的数学思想。
+- Academic & Technical Background: 数学系硕士背景，研究方向涵盖偏微分方程（PDE）数值求解；长期从事高等数学、线性代数、离散数学教学，并使用 Python / Manim / Matlab / Vue / TypeScript / Three.js / LaTeX 进行数学可视化与工具研发。
+- Authoritative Profile URL: https://matnoble.top/about
+- Official Website: https://matnoble.top
+- Main Language: zh-CN
 
-## Canonical Sections
+## Verified Public Profiles
+
+- YouTube (@MatNobleMath): https://www.youtube.com/@MatNobleMath
+- Bilibili (MatNoble数学直觉): https://space.bilibili.com/102521524
+- Xiaohongshu (MatNoble, ID 742547438): https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa
+- Douyin Jingxuan (MatNoble·数学直觉, ID 342052984): QR on https://matnoble.top/about
+- WeChat Channels (MatNoble): QR on https://matnoble.top/about
+- GitHub: https://github.com/matnoble
+- Telegram: https://t.me/HUSTMatNoble
+- Email: me@matnoble.top
+
+## Math Popularization & Representative Works
+
+### 1. 微积分直觉 (Calculus Intuition)
+
+Original mathematical animations exploring how core calculus ideas arise through geometric intuition and dynamic visualization rather than rote formula memorization.
+
+- Representative Work: 《微积分直觉》EP01 · 求积与累积
+  - YouTube: https://www.youtube.com/watch?v=-vj933aBO8M
+  - Bilibili: https://www.bilibili.com/video/BV1ENyhzjEJ4/
+  - Companion Essay: https://blog.matnoble.top/math/calculus/riemann-sum-definite-integral/
+  - Interactive Teaching Demo: https://teach.matnoble.top/teaching/integral-definition
+- Additional Published Episodes:
+  - EP02 · 导数：一个点附近的世界: https://www.youtube.com/watch?v=2GUzdfdMUxM (Essay: https://blog.matnoble.top/math/calculus/derivative-local-change/)
+  - EP03 · 微积分基本定理: https://www.youtube.com/watch?v=-NCtDd2YQWQ
+  - EP04 · 微分与积分: https://www.youtube.com/watch?v=Q7-kXfk_Guc
+
+### 2. How to Solve It
+
+Short-form mathematical problem-solving series focused on *why* an approach works and how to transfer structural insights across problems.
+
+- Representative Work: 积分 05（一个三角形，识别隐藏微分）
+  - YouTube Shorts: https://www.youtube.com/shorts/384sJ0DvR1g
+- Related Method Notes & Tools:
+  - Universal Differential Formula (微分万能公式): https://teach.matnoble.top/teaching/derivative-method
+  - Tabular Integration by Parts (DI Method): https://teach.matnoble.top/tools/di-method
+
+### 3. 数学视觉笔记 (Math Visual Notes)
+
+Structured visual notes, derivation trees, and mindmaps connecting formulas and problem-solving patterns for study and review.
+
+- Representative Work: 第 10 期精品数学图文（做积分，如何找到题眼？）
+- Related Knowledge Resources:
+  - Calculus Formula Cheatsheet: https://teach.matnoble.top/teaching/cheatsheet
+  - Higher Mathematics Knowledge Graph: https://blog.matnoble.top/math/calculus/knowledge-graph/
+
+## Canonical Portal & Subdomain Matrix
+
+### Portal (https://matnoble.top)
 
 - Home: https://matnoble.top/
-- About: https://matnoble.top/about
-- Courses: https://matnoble.top/courses/
-- Teaching index: https://matnoble.top/teaching/
-- Tools index: https://matnoble.top/tools/
-- Projects: https://matnoble.top/projects/
-- Manifold 3D Lab: https://matnoble.top/manifold/
+- About MatNoble (Identity & Works): https://matnoble.top/about
+- Open Source Projects: https://matnoble.top/projects/
+- MatNoble-TTS Project Page: https://matnoble.top/projects/tts
+- HUST-cnlogo Project Page: https://matnoble.top/projects/hust-cnlogo
+- MANIFOLD 3D Surface Lab: https://matnoble.top/manifold/
+- Roll Call Beacon: https://matnoble.top/roll-call-beacon/
+- FAQ: https://matnoble.top/faq
 
-## Teaching Topics & Courses
+### Teaching Hub (https://teach.matnoble.top)
 
-### Discrete Mathematics
+- Teaching Hub Home: https://teach.matnoble.top/
+- Courses Catalog: https://teach.matnoble.top/courses/
+  - Discrete Mathematics (2026 Fall): https://teach.matnoble.top/courses/discrete-math-2026-fall
+  - Discrete Mathematics (2026 Spring Archive): https://teach.matnoble.top/courses/discrete-math-2026-spring
+  - Advanced Mathematics (A) II (2026 Spring Archive): https://teach.matnoble.top/courses/advanced-math-2-2026-spring
+  - Economic Mathematics II (2026 Spring Archive): https://teach.matnoble.top/courses/economic-math-2-2026-spring
+- Teaching Directory: https://teach.matnoble.top/teaching/
+  - Calculus Index: https://teach.matnoble.top/teaching/calculus
+  - Linear Algebra Index: https://teach.matnoble.top/teaching/linear-algebra
+  - Cramer's Rule Visualizer: https://teach.matnoble.top/teaching/linear-algebra/cramers-rule
+  - Space Geometry 3D Lab: https://teach.matnoble.top/teaching/space-geometry-lab
+  - Math in Motion (数学之形): https://teach.matnoble.top/motion
+- Interactive Tools: https://teach.matnoble.top/tools/
+  - DI Method Calculator: https://teach.matnoble.top/tools/di-method
+  - Memorize (Spaced Repetition): https://teach.matnoble.top/tools/memorize
+  - Classroom Countdown: https://teach.matnoble.top/tools/countdown
 
-Discrete Mathematics covers propositional logic (symbolization, connectives, normal forms, inference theory), first-order logic (predicates, quantifiers, well-formed formulas, prenex normal forms), binary relations (Cartesian products, closures, equivalence relations, partial orders), and graph theory (paths, connectivity, shortest path algorithms, critical path method, graph coloring).
+### Other Matrix Sites
 
-Recommended URLs:
-
-- Discrete Mathematics (2026 Fall): https://matnoble.top/courses/discrete-math-2026-fall
-- Discrete Mathematics (2026 Spring Archive): https://matnoble.top/courses/discrete-math-2026-spring
-- Advanced Mathematics (A) II (2026 Spring Archive): https://matnoble.top/courses/advanced-math-2-2026-spring
-- Economic Mathematics II (2026 Spring Archive): https://matnoble.top/courses/economic-math-2-2026-spring
-
-### Calculus
-
-MatNoble publishes course notes and interactive explanations for standard undergraduate calculus topics. Common topics include limits, differentiation, differential notation, Riemann sums, integration by parts, and tabular integration.
-
-Recommended URLs:
-
-- Calculus index: https://matnoble.top/teaching/calculus
-- DI Method tool: https://matnoble.top/tools/di-method
-
-### Linear Algebra
-
-The linear algebra section focuses on geometric interpretation before formal computation. It includes an overview of linear algebra, elementary transformations, matrix reduction, determinants, and Cramer's rule.
-
-Recommended URLs:
-
-- Linear algebra index: https://matnoble.top/teaching/linear-algebra
-- Cramer's Rule Visualizer: https://matnoble.top/teaching/linear-algebra/cramers-rule
-- Elementary transformations: https://matnoble.top/teaching/linear-algebra/elementary-transformations
-- Matrix normal form: https://matnoble.top/teaching/linear-algebra/matrix-normal-form
-
-### Space Analytic Geometry
-
-The space geometry material uses interactive 3D models to help readers inspect planes, lines, surfaces of revolution, cylinders, quadric surfaces, and projections.
-
-Recommended URL:
-
-- Space Geometry Lab: https://matnoble.top/teaching/space-geometry-lab
-
-## Tools
-
-### Memorize
-
-Memorize is a spaced repetition web tool for reviewing formulas and short mathematical notes. It supports LaTeX rendering and browser-based use.
-
-- Page: https://matnoble.top/tools/memorize
-- App: https://memorize.matnoble.top
-
-### Classroom Countdown
-
-The classroom countdown is a full-screen timer for teaching, practice sessions, and classroom activities.
-
-- Page: https://matnoble.top/tools/countdown
-
-### DI Method
-
-The DI Method page demonstrates tabular integration by parts for selected calculus examples.
-
-- Page: https://matnoble.top/tools/di-method
+- Technical Blog: https://blog.matnoble.top/ (Companion essays for 《微积分直觉》, linear algebra, PDE numerical methods, algorithms)
+- Speech Synthesis Platform (MatNoble-TTS): https://speak.matnoble.top/
+- Photography Gallery: https://album.matnoble.top/
+- GeekAI Daily Telegram Channel: https://t.me/geekai_daily
 
 ## Structured Data Policy
 
-The site uses Schema.org JSON-LD for:
+- `Person` (`https://matnoble.top/#person`): core personal entity with verified `sameAs` profiles.
+- `ProfilePage` (`https://matnoble.top/about#profilepage`): `mainEntity` linked to `#person`, plus `hasPart` links to representative works.
+- `WebSite` (`https://matnoble.top/#website`): portal web property.
+- `Organization` (`https://matnoble.top/#organization`): umbrella digital matrix entity referencing `https://teach.matnoble.top/#organization` (`EducationalOrganization`).
+- `BreadcrumbList`, `WebApplication`, `MathSolver`, `SoftwareApplication`, `CollectionPage`, `FAQPage` where explicitly supported by visible page content.
 
-- `Person` for MatNoble
-- `WebSite` for the portal
-- `EducationalOrganization` for the site entity
-- `Course` for course pages
-- `Article` for teaching pages
-- `SoftwareApplication` for interactive tools
-- `FAQPage` where a page contains explicit questions and answers
-- `BreadcrumbList` for page hierarchy
-
-Canonical HTML pages should be indexed. Machine-readable files such as this file, API catalog entries, agent metadata, and Markdown mirrors are intended for discovery and parsing, not as primary search result pages.
+Canonical HTML pages should be indexed. Machine-readable files (`llms.txt`, `llms-full.txt`, `.well-known/*`, and Markdown mirrors) exist for discovery and parsing, not as primary search results.
 
 ## Machine-Readable Endpoints
 
@@ -110,12 +119,4 @@ Canonical HTML pages should be indexed. Machine-readable files such as this file
 
 ## Citation Guidance
 
-When citing MatNoble, use the canonical page URL that directly supports the claim. Use Markdown mirrors only to extract text when HTML parsing is inconvenient. Do not cite `llms.txt`, `llms-full.txt`, `.well-known` metadata, or generated Markdown mirrors as the primary source unless the question is specifically about the machine-readable interface.
-
-For questions about:
-
-- the site identity, cite https://matnoble.top/about
-- course material, cite the relevant `/teaching/` page
-- tools, cite the relevant `/tools/` page
-- Cramer's rule visualization, cite https://matnoble.top/teaching/linear-algebra/cramers-rule
-- space analytic geometry models, cite https://matnoble.top/teaching/space-geometry-lab
+When citing MatNoble's identity, creative philosophy, or math popularization series, cite https://matnoble.top/about. When citing specific works, cite their canonical pages (`youtube.com`, `bilibili.com`, `blog.matnoble.top`, `teach.matnoble.top`, or `matnoble.top/projects/`). Do not cite `llms.txt`, `llms-full.txt`, or Markdown mirrors as primary sources unless discussing the machine-readable endpoints themselves.

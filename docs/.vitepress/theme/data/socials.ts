@@ -3,8 +3,7 @@ export type SocialPlatformId =
   | "wechat-channels"
   | "xiaohongshu"
   | "youtube"
-  | "zhihu"
-  | "github";
+  | "bilibili";
 
 export interface SocialPlatformItem {
   id: SocialPlatformId;
@@ -21,6 +20,23 @@ export interface SocialPlatformItem {
   qrAlt?: string;
 }
 
+export const BRAND_PROFILE = {
+  name: "MatNoble",
+  alternateName: ["MatNoble·数学直觉", "MatNoble数学直觉"],
+  titleIdentity: "数学教育者 · 数学科普创作者 · 独立开发者",
+  sloganZh: "让数学被看见。",
+  sloganEn: "Make Mathematics Visible.",
+  philosophy: "给直觉以理性，给符号以灵魂。",
+  email: "me@matnoble.top",
+  githubUrl: "https://github.com/matnoble",
+  githubHandle: "matnoble",
+  telegramUrl: "https://t.me/HUSTMatNoble",
+  telegramHandle: "@HUSTMatNoble",
+  geekaiChannelUrl: "https://t.me/geekai_daily",
+  geekaiChannelHandle: "@geekai_daily",
+  zhihuUrl: "https://www.zhihu.com/people/matnoble",
+} as const;
+
 export const ABOUT_SOCIAL_PLATFORMS: SocialPlatformItem[] = [
   {
     id: "douyin",
@@ -29,7 +45,7 @@ export const ABOUT_SOCIAL_PLATFORMS: SocialPlatformItem[] = [
     handleLabel: "抖音号",
     handleValue: "342052984",
     copyValue: "342052984",
-    positioning: "数学动画、数学思想、解题探索",
+    positioning: "数学动画、几何直觉与解题思路",
     qrImage: "/p/bytedance.webp",
     qrWidth: 1125,
     qrHeight: 1680,
@@ -42,7 +58,7 @@ export const ABOUT_SOCIAL_PLATFORMS: SocialPlatformItem[] = [
     handleLabel: "视频号",
     handleValue: "MatNoble",
     copyValue: "MatNoble",
-    positioning: "数学科普、教学分享",
+    positioning: "数学科普视频与教学分享",
     qrImage: "/p/wechat.webp",
     qrWidth: 796,
     qrHeight: 960,
@@ -55,7 +71,7 @@ export const ABOUT_SOCIAL_PLATFORMS: SocialPlatformItem[] = [
     handleLabel: "小红书号",
     handleValue: "742547438",
     copyValue: "742547438",
-    positioning: "数学视觉笔记、知识总结",
+    positioning: "数学视觉笔记与知识总结",
     qrImage: "/p/xiaohongshu.webp",
     qrWidth: 987,
     qrHeight: 1347,
@@ -66,21 +82,24 @@ export const ABOUT_SOCIAL_PLATFORMS: SocialPlatformItem[] = [
     id: "youtube",
     name: "YouTube",
     account: "@MatNobleMath",
-    positioning: "数学动画与《微积分直觉》系列视频",
+    positioning: "《微积分直觉》长视频、Shorts 与多语字幕",
     url: "https://www.youtube.com/@MatNobleMath",
   },
   {
-    id: "zhihu",
-    name: "知乎",
-    account: "MatNoble",
-    positioning: "数学思考、方法整理与问答",
-    url: "https://www.zhihu.com/people/matnoble",
+    id: "bilibili",
+    name: "Bilibili",
+    account: "MatNoble数学直觉",
+    positioning: "《微积分直觉》合集、解题短片与专题内容",
+    url: "https://space.bilibili.com/102521524",
   },
-  {
-    id: "github",
-    name: "GitHub",
-    account: "matnoble",
-    positioning: "开源项目、LaTeX 模板与教学实验仓库",
-    url: "https://github.com/matnoble",
-  },
+];
+
+// Only verified external identity profile URLs representing the person MatNoble.
+export const PERSON_SAME_AS: string[] = [
+  BRAND_PROFILE.githubUrl,
+  "https://www.youtube.com/@MatNobleMath",
+  "https://space.bilibili.com/102521524",
+  "https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa",
+  BRAND_PROFILE.zhihuUrl,
+  BRAND_PROFILE.telegramUrl,
 ];

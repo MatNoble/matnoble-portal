@@ -1,20 +1,9 @@
 ---
 layout: page
-title: MatNoble 个人空间 - 大学数学讲师与全栈独立开发者的数字枢纽
+title: MatNoble｜数学教育者、数学科普创作者与独立开发者
 breadcrumb: 首页
 titleTemplate: false
-description: MatNoble 是大学数学讲师与全栈独立开发者的个人数字门户与生态矩阵总枢纽。致力于融合计算数学、高等数学精品课件、现代 AI 语音合成工程与前沿算法思考，提供高质量开源项目、交互式教学工具与摄影画廊入口。
-head:
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "MatNoble",
-        "url": "https://matnoble.top",
-        "description": "大学数学讲师与独立开发者 MatNoble 的个人主页与数字空间矩阵。"
-      }
+description: MatNoble 是数学教育者、数学科普创作者与独立开发者的个人数字门户。让数学被看见（Make Mathematics Visible），连接数学直觉、课堂教学、原创数学动画与技术实践。
 ---
 
 <script setup>
@@ -27,11 +16,11 @@ const FollowSection = defineAsyncComponent(() => import('./.vitepress/theme/comp
 
 <HighFidelityHero 
   name="MatNoble"
-  text="大学讲师 · 独立开发者"
-  tagline="连接高等数学教学、前沿工程实践与算法思考的数字空间。"
+  text="让数学被看见。"
+  tagline="数学教育者 · 数学科普创作者 · 独立开发者 —— 连接数学直觉、课堂教学与技术实践。"
   :actions="[
     { theme: 'brand', text: '访问教学中心 ↗', link: 'https://teach.matnoble.top/' },
-    { theme: 'alt', text: '关于作者', link: '/about' }
+    { theme: 'alt', text: '关于 MatNoble', link: '/about' }
   ]"
 />
 
