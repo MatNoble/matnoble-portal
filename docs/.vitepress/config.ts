@@ -344,10 +344,13 @@ export default defineConfig({
     const siteTitle = "MatNoble";
     const pageTitle = pageData.title;
     const title = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
-    // 首页标题本身即完整的品牌标题（frontmatter 已含站名与定位），
-    // 再拼 " | MatNoble" 会让 og:title / twitter:title 出现冗余站名，故首页不拼后缀。
+    // 首页或禁用 titleTemplate 的页面本身即完整标题，
+    // 再拼 " | MatNoble" 会让 og:title / twitter:title 出现冗余站名。
+    const hasDisabledTemplate = pageData.frontmatter.titleTemplate === false;
     const socialTitle =
-      pageData.relativePath === "index.md" ? pageTitle || siteTitle : title;
+      pageData.relativePath === "index.md" || hasDisabledTemplate
+        ? pageTitle || siteTitle
+        : title;
 
     const description = pageData.description || SITE_DESCRIPTION;
 
@@ -452,6 +455,12 @@ export default defineConfig({
       schemas.push({
         "@context": "https://schema.org",
         "@type": "ProfilePage",
+        "@id": `${url}#profilepage`,
+        "url": url,
+        "name": socialTitle,
+        "description": description,
+        "inLanguage": "zh-CN",
+        "isPartOf": { "@id": "https://matnoble.top/#website" },
         "mainEntity": { "@id": "https://matnoble.top/#person" }
       });
     }
@@ -580,17 +589,21 @@ export default defineConfig({
             "@type": "Person",
             "@id": "https://matnoble.top/#person",
             name: "MatNoble",
+            alternateName: "MatNoble·数学直觉",
             url: "https://matnoble.top",
-            jobTitle: "University Mathematics Lecturer",
+            jobTitle: "高校数学讲师、数学科普创作者与独立开发者",
             knowsAbout: [
-              "Calculus",
-              "Linear Algebra",
-              "Computer Science",
-              "Educational Technology",
-              "Web Development",
+              "高等数学",
+              "微积分",
+              "线性代数",
+              "离散数学",
+              "偏微分方程数值求解",
+              "数学可视化",
+              "Manim 数学动画",
+              "交互式教学工具",
             ],
             description:
-              "大学数学教师与独立开发者，主要整理微积分、线性代数等课程内容，并开发交互式教学工具。",
+              "数学教育者、数学科普创作者与独立开发者，围绕“让数学被看见（Make Mathematics Visible）”，通过原创数学动画、几何直觉、解题思想与交互式技术，连接大学数学教学与计算科学实践。",
             image: "https://matnoble.top/logo.svg",
             sameAs: [
               "https://teach.matnoble.top",
@@ -599,7 +612,8 @@ export default defineConfig({
               "https://blog.matnoble.top",
               "https://album.matnoble.top",
               "https://www.zhihu.com/people/matnoble",
-              "https://www.youtube.com/@RossMatNoble"
+              "https://www.youtube.com/@MatNobleMath",
+              "https://www.xiaohongshu.com/user/profile/5590f9bfa75c951aecf6c2fa",
             ],
           },
           {
